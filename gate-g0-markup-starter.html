@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Gate G0 — Barangay Profile (STARTER)</title>
   <link rel="stylesheet" href="gate0-dulay.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
 
 </head>
 <body>
@@ -47,221 +48,340 @@
   -->
 
   <!-- TODO: write the whole page below using semantic HTML + Bulma classes. -->
+        
+        
+   <div class="form-container">
+        <div class="container">
+            <div class="columns is-centered">
+                <div class="column is-12-mobile is-10-tablet is-8-desktop is-6-widescreen">
+                    <div class="box">
+                        <!-- Header -->
+                        <nav>
+                        <a href="#about">About</a>
+                        <a href="#officials">Officials</a>
+                        <a href="#contact">Contact</a>
+                        </nav>
+                        <div class="has-text-centered mb-5">
+                            <h1 class="title is-3">📄 Barangay Clearance Application </h1>
+                            <figure class = "image is-128x128 is-inline-block">
+                                <img src="./ImageAssets/Seal_of_San_Juan,_Metro_Manila.png" id="brgylogo" alt="Logo of Barangay San Juan">
+                            </figure>
+                            <p class="subtitle is-5">Barangay San Juan, Manila</p>
+                            <p class="has-text-grey">Fill out this form on your phone or computer</p>
+                        </div>
 
-        <h1> Barangay San Juan <img src="./ImageAssets/Seal_of_San_Juan,_Metro_Manila.png" id="brgylogo" alt="Logo of Barangay San Juan"></h1>
-        <h1>Barangay Clearance Application</h1>
-    <p>Please fill out all required fields marked with <span class="required">*</span></p>
-    
-    <form action="/submit-clearance" method="POST">
-        <!-- Personal Information -->
-        <fieldset>
-            <legend>Personal Information</legend>
-            
-            <label for="fullname">Full Name: <span class="required">*</span></label>
-            <input type="text" 
-                   id="fullname" 
-                   name="fullname" 
-                   placeholder="Juan dela Cruz" 
-                   required>
-            
-            <label for="bday">Birthdate: <span class="required">*</span></label>
-            <input type="date" 
-                   id="bday" 
-                   name="birthdate" 
-                   required>
-            
-            <label for="age">Age:</label>
-            <input type="number" 
-                   id="age" 
-                   name="age" 
-                   min="1" 
-                   max="120" 
-                   placeholder="25">
-            
-            <label for="address">Complete Address: <span class="required">*</span></label>
-            <textarea id="address" 
-                      name="address" 
-                      rows="3" 
-                      placeholder="House No., Street, Barangay, City" 
-                      required></textarea>
-            
-            <label for="phone">Contact Number: <span class="required">*</span></label>
-            <input type="tel" 
-                   id="phone" 
-                   name="phone" 
-                   placeholder="0912 345 6789" 
-                   required>
-            
-            <label for="email">Email Address (optional):</label>
-            <input type="email" 
-                   id="email" 
-                   name="email" 
-                   placeholder="juan.delacruz@email.com">
-        </fieldset>
-        
-        <!-- Purpose of Clearance -->
-        <fieldset>
-            <legend>Purpose of Clearance</legend>
-            
-            <label for="purpose">Purpose: <span class="required">*</span></label>
-            <select id="purpose" name="purpose" required>
-                <option value="">-- Select Purpose --</option>
-                <option value="employment">Employment</option>
-                <option value="local-employment">Local Employment</option>
-                <option value="overseas-employment">Overseas Employment (OFW)</option>
-                <option value="travel">Travel/Visa Application</option>
-                <option value="school">School Requirements</option>
-                <option value="loan">Loan Application</option>
-                <option value="government">Government Transaction</option>
-                <option value="business">Business Permit</option>
-                <option value="other">Other</option>
-            </select>
-            
-            <label for="other-purpose">If Other, please specify:</label>
-            <input type="text" 
-                   id="other-purpose" 
-                   name="other_purpose" 
-                   placeholder="Specify purpose">
-        </fieldset>
-        
-        <!-- Civil Status -->
-        <fieldset>
-            <legend>Civil Status</legend>
-            
-            <label>
-                <input type="radio" name="civil_status" value="single" required>
-                Single
-            </label>
-            <label>
-                <input type="radio" name="civil_status" value="married">
-                Married
-            </label>
-            <label>
-                <input type="radio" name="civil_status" value="widowed">
-                Widowed
-            </label>
-            <label>
-                <input type="radio" name="civil_status" value="separated">
-                Separated
-            </label>
-        </fieldset>
-        
-        <!-- Valid ID Presented -->
-        <fieldset>
-            <legend>Valid ID Presented</legend>
-            
-            <label>
-                <input type="checkbox" name="id_type" value="postal">
-                Postal ID
-            </label>
-            <label>
-                <input type="checkbox" name="id_type" value="voters">
-                Voter's ID
-            </label>
-            <label>
-                <input type="checkbox" name="id_type" value="drivers">
-                Driver's License
-            </label>
-            <label>
-                <input type="checkbox" name="id_type" value="philhealth">
-                PhilHealth ID
-            </label>
-            <label>
-                <input type="checkbox" name="id_type" value="sss">
-                SSS ID
-            </label>
-            <label>
-                <input type="checkbox" name="id_type" value="umid">
-                UMID
-            </label>
-            <label>
-                <input type="checkbox" name="id_type" value="prc">
-                PRC License
-            </label>
-            <label>
-                <input type="checkbox" name="id_type" value="school">
-                School ID
-            </label>
-            <label>
-                <input type="checkbox" name="id_type" value="company">
-                Company ID
-            </label>
-        </fieldset>
-        
-        <!-- Community Tax Certificate -->
-        <fieldset>
-            <legend>Community Tax Certificate (Cedula)</legend>
-            
-            <label for="cedula-no">CTC Number (if available):</label>
-            <input type="text" 
-                   id="cedula-no" 
-                   name="cedula_number" 
-                   placeholder="12345678">
-            
-            <label for="cedula-date">Date Issued:</label>
-            <input type="date" 
-                   id="cedula-date" 
-                   name="cedula_date">
-            
-            <label for="cedula-place">Place Issued:</label>
-            <input type="text" 
-                   id="cedula-place" 
-                   name="cedula_place" 
-                   placeholder="Barangay San Juan">
-        </fieldset>
-        
-        <!-- Certification -->
-        <fieldset>
-            <legend>Certification</legend>
-            
-            <label>
-                <input type="checkbox" name="confirm" required>
-                <span class="checkbox-label">
-                    I certify that all information provided is true and correct to the best of my knowledge.
-                    <span class="required">*</span>
-                </span>
-            </label>
-            
-            <label>
-                <input type="checkbox" name="agree_terms" required>
-                <span class="checkbox-label">
-                    I agree to the terms and conditions, and I understand that providing false information 
-                    is punishable by law.
-                    <span class="required">*</span>
-                </span>
-            </label>
-        </fieldset>
-        
-        <!-- Notes -->
-        <fieldset>
-            <legend>Additional Notes (Optional)</legend>
-            
-            <label for="notes">Any additional information:</label>
-            <textarea id="notes" 
-                      name="notes" 
-                      rows="4" 
-                      placeholder="Enter any additional information here..."></textarea>
-        </fieldset>
-        
-        <!-- Buttons -->
-        <button type="submit">Submit Application</button>
-        <button type="reset">Clear Form</button>
-    </form>
-    
-    <hr>
-    
-    <footer>
-        <h3>Processing Information</h3>
-        <p><strong>Processing Fee:</strong> ₱50.00</p>
-        <p><strong>Processing Time:</strong> 15 minutes</p>
-        <p><strong>Requirements:</strong></p>
-        <ul>
-            <li>Valid ID (original and photocopy)</li>
-            <li>1x1 ID Picture (1 copy)</li>
-            <li>Community Tax Certificate (if available)</li>
-        </ul>
-        <p><strong>Office Hours:</strong> Monday to Friday, 8:00 AM - 5:00 PM</p>
-        <p><strong>Contact:</strong> (02) 123-4567 | info@barangaysanjuan.ph</p>
+                        <!-- Success Message (hidden by default) -->
+                        <div class="notification is-success success-message" id="successMessage">
+                            <button class="delete"></button>
+                            <p><strong>✅ Application Submitted!</strong></p>
+                            <p>Your barangay clearance application has been received. Please visit the barangay hall tomorrow with ₱50 and valid ID to claim.</p>
+                        </div>
+
+                        <section id="about">  
+                        <h2><strong>About Barangay San Juan:</strong></h2> 
+                        <p>Barangay San Juan is where Juan Asperin lives</p>
+                        <p>Famous for Barangay Greenhills</p>
+                        </section>
+                        <br>
+
+
+                        <!-- Form -->
+                        <form id="clearanceForm">
+                            <!-- Personal Information -->
+                            <h2 class="title is-5">Personal Information</h2>
+                            
+                            <div class="field">
+                                <label class="label">
+                                    Complete Name <span class="has-text-danger">*</span>
+                                </label>
+                                <div class="control">
+                                    <input class="input" 
+                                           type="text" 
+                                           name="fullname"
+                                           placeholder="Juan Dela Cruz"
+                                           required>
+                                </div>
+                                <p class="help">As written on your ID</p>
+                            </div>
+
+                            <div class="field">
+                                <label class="label">
+                                    Date of Birth <span class="has-text-danger">*</span>
+                                </label>
+                                <div class="control">
+                                    <input class="input" 
+                                           type="date" 
+                                           name="birthdate"
+                                           required>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label class="label">
+                                    Age <span class="has-text-danger">*</span>
+                                </label>
+                                <div class="control">
+                                    <input class="input" 
+                                           type="number" 
+                                           name="age"
+                                           min="18"
+                                           max="100"
+                                           placeholder="18"
+                                           required>
+                                </div>
+                                <p class="help">Must be 18 years or older</p>
+                            </div>
+
+                            <div class="field">
+                                <label class="label">
+                                    Gender <span class="has-text-danger">*</span>
+                                </label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select name="gender" required>
+                                            <option value="">Select gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contact Information -->
+                            <h2 class="title is-5 mt-5">Contact Information</h2>
+                            
+                            <div class="field">
+                                <label class="label">
+                                    Mobile Number <span class="has-text-danger">*</span>
+                                </label>
+                                <div class="control">
+                                    <input class="input" 
+                                           type="tel" 
+                                           name="mobile"
+                                           placeholder="0912-345-6789"
+                                           pattern="[0-9]{4}-[0-9]{3}-[0-9]{4}"
+                                           required>
+                                </div>
+                                <p class="help">Format: 0912-345-6789</p>
+                            </div>
+
+                            <div class="field">
+                                <label class="label">Email Address (Optional)</label>
+                                <div class="control">
+                                    <input class="input" 
+                                           type="email" 
+                                           name="email"
+                                           placeholder="juan@email.com">
+                                </div>
+                                <p class="help">For notification purposes</p>
+                            </div>
+
+                            <!-- Address -->
+                            <h2 class="title is-5 mt-5">Address</h2>
+                            
+                            <div class="field">
+                                <label class="label">
+                                    Complete Address <span class="has-text-danger">*</span>
+                                </label>
+                                <div class="control">
+                                    <textarea class="textarea" 
+                                              name="address"
+                                              rows="3"
+                                              placeholder="House No., Street, Purok, Barangay San Juan, Manila"
+                                              required></textarea>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label class="label">
+                                    Years of Residency <span class="has-text-danger">*</span>
+                                </label>
+                                <div class="control">
+                                    <input class="input" 
+                                           type="number" 
+                                           name="residency"
+                                           min="0"
+                                           max="100"
+                                           placeholder="5"
+                                           required>
+                                </div>
+                                <p class="help">How many years have you lived in Barangay San Juan?</p>
+                            </div>
+
+                            <!-- Purpose -->
+                            <h2 class="title is-5 mt-5">Purpose of Clearance</h2>
+                            
+                            <div class="field">
+                                <label class="label">
+                                    Purpose <span class="has-text-danger">*</span>
+                                </label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select name="purpose" id="purposeSelect" required>
+                                            <option value="">Select purpose</option>
+                                            <option value="employment">Employment / Job Application</option>
+                                            <option value="school">School Requirements</option>
+                                            <option value="business">Business Permit</option>
+                                            <option value="license">Driver's License</option>
+                                            <option value="loan">Bank Loan</option>
+                                            <option value="travel">Travel / Visa</option>
+                                            <option value="other">Other (please specify)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="field" id="otherPurposeField" style="display: none;">
+                                <label class="label">Please Specify Purpose</label>
+                                <div class="control">
+                                    <input class="input" 
+                                           type="text" 
+                                           name="other_purpose"
+                                           placeholder="Enter purpose">
+                                </div>
+                            </div>
+
+                            <!-- Valid ID -->
+                            <h2 class="title is-5 mt-5">Valid ID</h2>
+                            
+                            <div class="field">
+                                <label class="label">
+                                    Type of ID <span class="has-text-danger">*</span>
+                                </label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select name="id_type" required>
+                                            <option value="">Select ID type</option>
+                                            <option value="postal">Postal ID</option>
+                                            <option value="philhealth">PhilHealth ID</option>
+                                            <option value="sss">SSS ID</option>
+                                            <option value="voters">Voter's ID</option>
+                                            <option value="drivers">Driver's License</option>
+                                            <option value="passport">Passport</option>
+                                            <option value="company">Company ID</option>
+                                            <option value="school">School ID</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <p class="help">Please bring this ID when claiming</p>
+                            </div>
+
+                            <div class="field">
+                                <label class="label">
+                                    ID Number <span class="has-text-danger">*</span>
+                                </label>
+                                <div class="control">
+                                    <input class="input" 
+                                           type="text" 
+                                           name="id_number"
+                                           placeholder="12-3456789-0"
+                                           required>
+                                </div>
+                            </div>
+
+                            <!-- Terms -->
+                            <div class="field mt-5">
+                                <label class="checkbox">
+                                    <input type="checkbox" name="terms" required>
+                                    I certify that all information provided is true and correct <span class="has-text-danger">*</span>
+                                </label>
+                            </div>
+
+                            <div class="field">
+                                <label class="checkbox">
+                                    <input type="checkbox" name="data_privacy">
+                                    I agree to the data privacy policy
+                                </label>
+                            </div>
+
+                            <!-- Information Box -->
+                            <div class="notification is-info is-light mt-4">
+                                <h3 class="title is-6">📋 What to Bring When Claiming:</h3>
+                                <ul>
+                                    <li>✅ Valid ID (same as entered above)</li>
+                                    <li>✅ ₱50 processing fee</li>
+                                    <li>✅ This application confirmation (screenshot recommended)</li>
+                                </ul>
+                                <p class="mt-3"><strong>Office Hours:</strong> Monday-Friday, 8:00 AM - 5:00 PM</p>
+                                <br>
+                                <section id="contact">   
+                                <h2>Makipag-ugnayan sa Amin</h2>
+                                <p><strong>Address:</strong> 123 Main Street, San Juan, Manila, Philippines</p>
+                                <p><strong>Email:</strong> <a href="mailto:info@barangaysanjuan.ph">info@barangaysanjuan.ph</a></p>
+                                <p><strong>Phone:</strong> <a href="tel:+6321234568">(02) 123-4568</a></p>
+                                </section>
+                                <br>
+                                </div>
+                                
+                                <section id="officials">
+                                <h1><strong>Barangay Officials:</strong></h1>
+                                <article class = "colum is-one-third">
+                                                    <div class = "card">
+                                                        <div class = "card-content">
+                                                            <p class = "title is-4">Juan Dela Cruz</p>
+                                                            <p class = "subtitle is-6">Barangay Captain</p>
+                                                        </div>
+                                                </article>
+
+                                                <article class = "colum is-one-third">
+                                                    <div class = "card">
+                                                        <div class = "card-content">
+                                                            <p class = "title is-4">Iman Crisostomo</p>
+                                                            <p class = "subtitle is-6">Barangay Sengretary</p>
+                                                        </div>
+                                                </article>
+                                                
+                                                <article class = "colum is-one-third">
+                                                    <div class = "card">
+                                                        <div class = "card-content">
+                                                            <p class = "title is-4">Rei Saquing</p>
+                                                            <p class = "subtitle is-6">Kapitan 1</p>
+                                                        </div>
+                                                </article>
+                                </section>
+                                                
+                                            
+                            
+
+                            <!-- Submit Buttons -->
+                            <div class="field is-grouped is-grouped-centered mt-5">
+                                <div class="control">
+                                    <button class="button is-primary is-large" type="submit">
+                                        <span>Submit Application</span>
+                                    </button>
+                                </div>
+                                <div class="control">
+                                    <button class="button is-light is-large" type="reset">
+                                        <span>Clear Form</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Mobile-Specific Tips -->
+                    <div class="notification is-success is-light mt-4 is-hidden-desktop">
+                        <h3 class="title is-6">📱 Mobile Tips:</h3>
+                        <ul class="content">
+                            <li>Notice how the keyboard changes for phone numbers, emails, and dates!</li>
+                            <li>Buttons are large enough to tap easily</li>
+                            <li>Form adapts to your screen size</li>
+                            <li>You can fill this out on your phone right now! 📲</li>
+                        </ul>
+                    </div>
+
+                    <!-- Desktop Tips -->
+                    <div class="notification is-info is-light mt-4 is-hidden-mobile">
+                        <h3 class="title is-6">💻 Desktop Tips:</h3>
+                        <ul class="content">
+                            <li>Try resizing your browser window to see mobile view</li>
+                            <li>Open DevTools (F12) and use Device Toolbar</li>
+                            <li>Test on different phone sizes</li>
+                            <li>Notice how the form stays centered and readable</li>
+                        </ul>
+                    </div>
+
+                   
 
         <footer>
         <p>© 2026 Barangay San Juan</p>
